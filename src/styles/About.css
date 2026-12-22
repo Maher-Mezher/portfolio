@@ -57,9 +57,11 @@
 .about-button {
   position: relative;
   display: inline-block;
-  overflow: hidden; /* hides whatever leaves the button */
+  overflow: hidden;
   border-radius: 8px;
   font-size: 1.35rem;
+  -webkit-tap-highlight-color: transparent;  /* removes the gray box phones draw around a tapped link */
+  touch-action: manipulation;                /* stops double-tap zoom */
 }
 
 .about-button-face {
@@ -110,4 +112,16 @@
 
   .about-title { font-size: 1.75rem; }
   .about-text { margin: 2rem 0; font-size: 1.15rem; }
+}
+
+@media (hover: hover) {
+  .about-button:hover .about-button-face,
+  .about-button:focus-visible .about-button-face {
+    transform: translateY(-100%);
+  }
+
+  .about-button:hover .about-button-dark,
+  .about-button:focus-visible .about-button-dark {
+    transform: translateY(0);
+  }
 }
