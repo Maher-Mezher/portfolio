@@ -25,43 +25,34 @@ export default function Contact() {
   useEffect(() => {
     const mask = ref.current
     const section = mask.firstElementChild
-    const isMobile = window.matchMedia('(max-width: 600px)').matches
-    const travelRatio = isMobile ? 1.4 : 1.15
-    const parallaxFactor = isMobile ? 0.25 : 0.45
-    let rafId = null
-
-    const update = () => {
-      rafId = null
-      const vh = window.innerHeight
-      const top = mask.getBoundingClientRect().top
-      const rawProgress = Math.min(Math.max(1 - top / vh, 0), 1) // 0 = just appearing, 1 = in place
-      const progress = Math.min(rawProgress / travelRatio, 1)
-
-      section.style.transform = `translate3d(0, ${-(1 - progress) * vh * parallaxFactor}px, 0)`
-      coverRef.current.style.opacity = 1 - rawProgress
-    }
 
     const onScroll = () => {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(update)
-      }
+      const vh = window.innerHeight
+      const top = mask.getBoundingClientRect().top
+      const progress = Math.min(Math.max(1 - top / vh, 0), 1) // 0 = just appearing, 1 = in place
+
+      section.style.transform = `translate3d(0, ${-(1 - progress) * vh * 0.6}px, 0)`
+      coverRef.current.style.opacity = 1 - progress
     }
 
-    update()
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
     return () => {
-      if (rafId !== null) window.cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
   }, [])
 
-  // the name plays its wave every time it comes into view
+  // the wave starts when the name is 35% in view, and resets only once the name
+  // has completely left the screen, so it always replays from the first letter
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setNameVisible(entry.isIntersecting),
-      { threshold: 0.35 },
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.35) setNameVisible(true)
+        else if (entry.intersectionRatio === 0) setNameVisible(false)
+      },
+      { threshold: [0, 0.35] },
     )
     observer.observe(nameRef.current)
     return () => observer.disconnect()
