@@ -1,0 +1,104 @@
+.faq {
+  /* full-width line above, reaching both edges of the screen */
+  margin: 8rem calc(var(--side) * -1) 0;
+  padding: 4rem var(--side) 0;
+  border-top: 1px solid #fff4;
+  min-height: 85svh;
+}
+.faq .services-label 
+{ 
+    margin: 4rem 0 2rem; 
+}
+
+.faq-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: baseline;   /* add this */
+}
+
+.faq-intro {
+  max-width: 30rem;
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.faq-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-item { border-bottom: 1px solid #fff4; }
+
+.faq-item button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.75rem 0;   /* was 2.5rem 0 */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* plus sign that turns into a minus */
+.faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.faq-icon::before { left: 0; right: 0; top: 50%; height: 1px; }
+
+.faq-icon::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transition: transform 0.4s ease;
+}
+
+.faq-item.open .faq-icon::after { transform: scaleY(0); }
+
+/* answer slides open */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.faq-answer > div { overflow: hidden; }
+
+.faq-item.open .faq-answer { grid-template-rows: 1fr; }
+
+.faq-answer p {
+  margin: 0;
+  max-width: 34rem;
+  padding-bottom: 2.5rem;
+  color: #ffffffb3;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .faq { margin-top: 5rem; padding-top: 3rem; }
+  .faq .services-label { margin: 0 0 3rem; }
+  .faq-body { grid-template-columns: 1fr; gap: 2.5rem; }
+  .faq-item button { padding: 1.75rem 0; font-size: 1.1rem; }
+}

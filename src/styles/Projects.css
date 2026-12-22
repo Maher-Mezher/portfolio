@@ -1,0 +1,210 @@
+.projects {
+  padding: 4rem var(--side) 8rem;
+  background: #fff;
+  color: #111;
+  border-top: 1px solid #ddd;
+}
+
+.projects-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 3rem;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.projects-label::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem 3.5rem;
+}
+
+.project-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #222;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.project-media[href]:hover img { transform: scale(1.04); }
+
+.project-badge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1.25rem;
+}
+
+.projects h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.projects article p {
+  margin: 0;
+  color: #888;
+  font-size: 1.25rem;
+}
+
+/* Testimonials */
+.testimonials {
+  /* full-width line above, reaching both edges of the screen */
+  margin: 8rem calc(var(--side) * -1) 0;
+  padding: 4rem var(--side) 0;
+  border-top: 1px solid #ddd;
+}
+
+.testimonials .projects-label { margin: 0 0 3rem; }
+
+/* quote on the left, arrows on the right */
+.testimonial {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.testimonial blockquote {
+  margin: 0;
+  animation: testimonial-in 0.6s ease;
+}
+
+@keyframes testimonial-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.testimonial-quote {
+  margin: 0 0 3rem;
+  max-width: 62rem;
+  font-size: clamp(1.4rem, 2.4vw, 2.5rem);
+  line-height: 1.35;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.testimonial-author img,
+.testimonial-initial {
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.testimonial-initial {
+  display: grid;
+  place-items: center;
+  background: #eee;
+  font-size: 1.5rem;
+}
+
+.testimonial-author strong,
+.testimonial-author span:not(.testimonial-initial) {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.testimonial-author span:not(.testimonial-initial) { color: #888; }
+
+.testimonial-nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.testimonial-nav button {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  overflow: hidden; /* hides the face that has slid out */
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.arrow-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f1f1f1;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* black copy, waiting below */
+.arrow-dark {
+  background: #111;
+  color: #fff;
+  transform: translateY(100%);
+}
+
+.testimonial-nav button:hover .arrow-face,
+.testimonial-nav button:focus-visible .arrow-face {
+  transform: translateY(-100%);
+}
+
+.testimonial-nav button:hover .arrow-dark,
+.testimonial-nav button:focus-visible .arrow-dark {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .projects { padding-block: 4rem; }
+  .projects-label { margin-bottom: 2.5rem; }
+  .projects-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .project-badge { top: 0.75rem; right: 0.75rem; padding: 0.6rem 1rem; font-size: 1rem; }
+
+  .testimonials { margin-top: 5rem; padding-top: 5rem; }
+  .testimonials .projects-label { margin-bottom: 2rem; }
+  .testimonial { flex-direction: column; gap: 0; }
+  .testimonial-quote { font-size: 1.35rem; margin-bottom: 2rem; }
+  .testimonial-nav { margin-top: 3rem; }
+}
+
+.projects-mask {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.projects-mask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--black, 0);
+  pointer-events: none;
+}
+.projects { will-change: transform; }

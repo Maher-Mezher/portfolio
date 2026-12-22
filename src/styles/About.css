@@ -1,0 +1,113 @@
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 8rem var(--side);
+  background: #fff;
+  color: #111;
+  min-height: 100vh;
+  align-content: center;   /* add this */
+  
+}
+
+/* label at the top, photo at the bottom */
+.about-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.about-label::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentColor;
+}
+
+.about-photo {
+  width: 8rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  object-position: 50% 20%;
+}
+
+.about-title {
+  font-size: clamp(1.5rem, 2.5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.about-text {
+  max-width: 40rem;
+  margin: 3rem 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.about-button {
+  position: relative;
+  display: inline-block;
+  overflow: hidden; /* hides whatever leaves the button */
+  border-radius: 8px;
+  font-size: 1.35rem;
+}
+
+.about-button-face {
+  display: block;
+  padding: 1.25rem 2.5rem;
+  background: #f4f4f4;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* black copy, waiting below */
+.about-button-dark {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  color: #fff;
+  transform: translateY(100%);
+}
+
+.about-button:hover .about-button-face,
+.about-button:focus-visible .about-button-face {
+  transform: translateY(-100%);
+}
+
+.about-button:hover .about-button-dark,
+.about-button:focus-visible .about-button-dark {
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 5rem; /* space between photo and title */
+    padding-block: 5rem;
+  }
+
+  /* label on the left, photo on the right */
+  .about-side {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .about-label {
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .about-title { font-size: 1.75rem; }
+  .about-text { margin: 2rem 0; font-size: 1.15rem; }
+}

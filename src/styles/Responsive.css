@@ -1,0 +1,88 @@
+/* =========================================================
+   Responsive fixes for every section.
+   Import this file LAST (after all the other CSS files).
+   ========================================================= */
+
+/* ---------- Everywhere ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }            /* no sideways scrolling */
+img, svg, video { max-width: 100%; }
+
+/* ---------- Spacing and text that scale with the screen ---------- */
+/* each maximum equals the value you already have on a big screen */
+.about    { padding-block: clamp(4rem, 8vw, 8rem); }
+.projects { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 8rem); }
+.services { padding-block: clamp(3.5rem, 6vw, 6rem); }
+.contact  { padding-top: clamp(3.5rem, 6vw, 6rem); }
+
+.services article p,
+
+.faq-item button { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+
+.contact-info a,
+.contact-title {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;            /* long emails wrap instead of overflowing */
+}
+
+/* the big name always fits the width, even with a scrollbar */
+.contact { container-type: inline-size; }
+.contact-name { font-size: calc(100cqw / 8.2); }
+
+/* grid and flex children are allowed to shrink */
+.about > *,
+.projects-grid > *,
+.services-grid > *,
+.faq-body > *,
+.contact-info > * { min-width: 0; }
+
+/* ---------- Header on narrow laptops and tablets ---------- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .nav { gap: 1.25rem; font-size: 0.95rem; }
+}
+
+/* ---------- Tablets and small laptops (up to 900px) ---------- */
+@media (max-width: 900px) {
+  .about,
+  .faq-body { grid-template-columns: 1fr; }
+
+  .about { gap: 4rem; }
+
+  /* label left, photo right, like on phones */
+  .about-side { flex-direction: row; align-items: flex-start; }
+
+  .testimonial { flex-direction: column; gap: 2.5rem; }
+  .testimonial-quote { max-width: none; }
+
+  .process-step { grid-template-columns: 3.5rem 1fr 1.6fr; }
+
+  .contact-top { flex-direction: column; align-items: flex-start; }
+
+  .contact-info { grid-template-columns: 1fr 1fr; }
+  .contact-legal { grid-column: 1 / -1; text-align: left; }
+  .contact-legal div { justify-content: flex-start; }
+}
+
+/* ---------- Narrow tablets (up to 700px) ---------- */
+@media (max-width: 700px) {
+  .projects-grid,
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Very small phones (up to 380px) ---------- */
+@media (max-width: 380px) {
+  .about-photo { width: 7.5rem; }
+  .contact-face,
+  .about-button { padding-inline: 1.75rem; }
+}
+
+/* Sequence: three columns on tablets only */
+@media (min-width: 601px) and (max-width: 900px) {
+  .process-step { grid-template-columns: 3.5rem 1fr 1.6fr; }
+}
+
+/* Sequence on phones: number and title side by side, text underneath */
+@media (max-width: 600px) {
+  .process-step { grid-template-columns: 3rem minmax(0, 1fr); }
+  .process-step p { grid-column: 2; max-width: none; }
+}

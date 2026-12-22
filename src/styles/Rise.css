@@ -1,0 +1,26 @@
+/* the invisible line: anything below it is hidden */
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.15em; /* room for letters like p and g */
+}
+
+.rise > * {
+  display: block;
+  animation: rise-in 0.8s cubic-bezier(0.7, 0, 0.84, 0) backwards; /* page load */
+}
+
+.rise > p { margin: 0; }
+
+@keyframes rise-in {
+  from { translate: 0 120%; }
+}
+
+/* the whole hero follows the scroll; the mask's bottom edge is its line */
+.hero-mask { overflow: hidden; background: #000; }
+
+.hero { will-change: transform; }
+
+/* draw each shape once, on its own layer */
+.hero::before,
+.hero::after { will-change: transform; }

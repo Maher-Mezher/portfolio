@@ -1,0 +1,54 @@
+.cookie-banner {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 90;
+  width: min(26rem, calc(100% - 3rem));
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(calc(100% + 2rem));
+  visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.7s;
+}
+
+.cookie-banner.show {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cookie-banner p {
+  margin: 0 0 1.25rem;
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cookie-banner a { color: #111; text-decoration: underline; }
+
+.cookie-actions { display: flex; gap: 0.75rem; }
+
+.cookie-actions button {
+  flex: 1;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* both choices have the same weight, so neither is pushed on the visitor */
+.cookie-reject { background: #f1f1f1; color: #111; }
+.cookie-accept { background: #111; color: #fff; }
+.cookie-reject:hover { background: #e4e4e4; }
+.cookie-accept:hover { background: #333; }
+
+@media (max-width: 600px) {
+  .cookie-banner { left: 1rem; right: 1rem; bottom: 1rem; width: auto; }
+}
