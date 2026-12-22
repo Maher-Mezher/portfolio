@@ -15,7 +15,7 @@ const slide = (direction) => [
 
 function handleHover(event) {
   // on phones, don't cancel the slide when the finger lifts
-if (event.pointerType !== 'mouse' && event.type === 'pointerleave') return
+  if (event.pointerType !== 'mouse' && event.type === 'pointerleave') return
 
   const link = event.currentTarget.firstElementChild
   const running = link.getAnimations().find((a) => a.playState === 'running')
@@ -46,28 +46,63 @@ export default function Hero() {
   // move the whole hero down while you scroll, so it sinks behind its line
   useEffect(() => {
     const mask = ref.current
+    if (!mask) return
     const hero = mask.firstElementChild
-    let height = mask.offsetHeight // measured once, not on every scroll
+    if (!hero) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const targets = Array.from(hero.querySelectorAll('.hero-top, .hero-bottom'))
+    const isMobile = window.matchMedia('(max-width: 600px)').matches
+
+    let height = Math.max(mask.offsetHeight, 1)
+    // Larger divisor = slower fade/scale progression as you scroll
+    const travelDistance = isMobile ? height * 1.4 : height * 1.15
+    const parallaxFactor = isMobile ? 0.25 : 0.45
+
+    let rafId = null
+
+    const update = () => {
+      rafId = null
+      const y = window.scrollY
+      const progress = Math.min(Math.max(y / travelDistance, 0), 1)
+      const shift = Math.min(y, height) * parallaxFactor
+
+      hero.style.transform = `translate3d(0, ${shift}px, 0)`
+
+      if (isMobile) {
+        // Keep mobile GPU work minimal: fade hero container only
+        hero.style.opacity = String(1 - progress * 0.85)
+      } else {
+        const visible = 1 - progress
+        hero.style.opacity = String(visible)
+        const scale = 0.97 + 0.03 * visible
+        for (let i = 0; i < targets.length; i++) {
+          const el = targets[i]
+          el.style.opacity = String(visible)
+          el.style.transform = `scale(${scale})`
+        }
+      }
+    }
 
     const onScroll = () => {
-  const shift = Math.min(window.scrollY, height) * 0.6
-  hero.style.transform = `translate3d(0, ${shift}px, 0)`
-  hero.style.opacity = Math.max(1 - window.scrollY / height, 0)
-  const visible = Math.max(1 - window.scrollY / height, 0)
-  hero.querySelectorAll('.hero-top, .hero-bottom').forEach((el) => {
-    el.style.opacity = visible
-    el.style.transform = `scale(${0.97 + 0.03 * visible})`  // moves back
-  })
-}
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update)
+      }
+    }
+
     const onResize = () => {
-      height = mask.offsetHeight
+      height = Math.max(mask.offsetHeight, 1)
       onScroll()
     }
 
-    onScroll()
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
+    window.addEventListener('resize', onResize, { passive: true })
+
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
     }
@@ -82,7 +117,7 @@ export default function Hero() {
             <span className="rise"><span>Freelancer</span></span>
           </h1>
           <div className="rise">
-            <p>
+            <p className="location">
               <Globe />
               Lebanon
             </p>

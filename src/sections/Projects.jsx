@@ -51,35 +51,66 @@ export default function Projects() {
   // its bottom line, fading and shrinking slightly (same effect as the hero)
   useEffect(() => {
     const mask = ref.current
-    const section = mask.firstElementChild
-    const parts = Array.from(section.children)
+    const section = mask?.firstElementChild
+    const overlay = blackRef.current
+    if (!mask || !section || !overlay) return
 
-    const onScroll = () => {
-      const vh = window.innerHeight
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const parts = Array.from(section.children)
+    const isMobile = window.matchMedia('(max-width: 600px)').matches
+    const color = '#000'
+    const travelRatio = isMobile ? 1.4 : 1.15
+    const parallaxFactor = isMobile ? 0.25 : 0.45
+
+    mask.style.background = color
+    overlay.style.background = color
+    section.style.willChange = 'transform'
+
+    let rafId = null
+
+    const update = () => {
+      rafId = null
+      const vh = Math.max(window.innerHeight, 1)
       const bottom = mask.getBoundingClientRect().bottom
-      const progress = Math.min(Math.max(1 - bottom / vh, 0), 1)
+      const rawProgress = Math.min(Math.max(1 - bottom / vh, 0), 1)
+      const progress = Math.min(rawProgress / travelRatio, 1)
 
       // no fade for the first half of the transition, then it gets darker
       // gradually, completely the Services colour at the end of the section
       const fade = Math.min(Math.max((progress - 0.5) / 0.5, 0), 1)
 
-      // fade into the colour of the Services section
-      const color = '#000'
-      mask.style.background = color
-      blackRef.current.style.background = color
-      blackRef.current.style.opacity = fade
+      overlay.style.opacity = String(isMobile ? fade * 0.85 : fade)
+      section.style.transform = `translate3d(0, ${progress * vh * parallaxFactor}px, 0)`
 
-      section.style.transform = `translate3d(0, ${progress * vh * 0.6}px, 0)`
-      parts.forEach((el) => {
-        el.style.opacity = 1 - fade
-        el.style.transform = `scale(${0.97 + 0.03 * (1 - progress)})`
-      })
+      if (isMobile) {
+        // Keep mobile GPU work minimal: avoid per-child scale/opacity repaints
+        section.style.opacity = String(1 - fade * 0.85)
+      } else {
+        const inv = 1 - progress
+        const scale = 0.97 + 0.03 * inv
+        const childOpacity = String(1 - fade)
+        for (let i = 0; i < parts.length; i++) {
+          const el = parts[i]
+          el.style.opacity = childOpacity
+          el.style.transform = `scale(${scale})`
+        }
+      }
     }
 
-    onScroll()
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update)
+      }
+    }
+
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', onScroll, { passive: true })
+
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
