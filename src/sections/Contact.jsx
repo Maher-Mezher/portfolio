@@ -25,20 +25,35 @@ export default function Contact() {
   useEffect(() => {
     const mask = ref.current
     const section = mask.firstElementChild
+    let frame = null
 
-    const onScroll = () => {
+    const update = () => {
+      frame = null
       const vh = window.innerHeight
-      const top = mask.getBoundingClientRect().top
-      const progress = Math.min(Math.max(1 - top / vh, 0), 1) // 0 = just appearing, 1 = in place
+      const phone = window.matchMedia('(max-width: 600px)').matches
+      const { top, height } = mask.getBoundingClientRect()
 
-      section.style.transform = `translate3d(0, ${-(1 - progress) * vh * 0.6}px, 0)`
+      // phones: the effect is spread over a longer scroll distance (slower), but never
+      // longer than the section itself, so it always finishes at the end of the page
+      const distance = phone ? Math.min(vh * 1.4, height) : vh
+      const progress = Math.min(Math.max((vh - top) / distance, 0), 1) // 0 = just appearing, 1 = in place
+
+      // phones: the content also travels less (like the hero)
+      const travel = phone ? 0.3 : 0.6
+
+      section.style.transform = `translate3d(0, ${-(1 - progress) * vh * travel}px, 0)`
       coverRef.current.style.opacity = 1 - progress
     }
 
-    onScroll()
+    const onScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }

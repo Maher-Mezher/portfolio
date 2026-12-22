@@ -80,8 +80,9 @@ export default function CookieBanner() {
       aria-hidden={!show}
     >
       <p>
-        I use cookies to remember your choice and, if you agree, to understand how the website is
-        used. Read more in the <a href="/privacy" onClick={openPrivacy}>privacy policy</a>.
+        I use one cookie to remember your choice. With your consent, I also use Google Analytics to
+        understand how this website is used. Learn more in the{' '}
+        <a href="/privacy" onClick={openPrivacy}>privacy policy</a>.
       </p>
 
       <div className="cookie-actions">
