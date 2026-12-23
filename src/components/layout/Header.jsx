@@ -60,14 +60,10 @@ export default function Header() {
         className="logo"
         href="#home"
         onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation() // stops the scroll library from also reacting
           setOpen(false)
-          if (leavePrivacy(e, '#home')) return
-          const target = document.querySelector('#home')
-          if (target) {
-            e.preventDefault()
-            e.stopPropagation() // stops the scroll library from also reacting, at a different speed
-            glideTo(target)
-          }
+          window.dispatchEvent(new Event('play-intro')) // Intro.jsx also goes back to the top
         }}
       >
         Maher Mezher

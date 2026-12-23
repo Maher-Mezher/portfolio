@@ -41,11 +41,18 @@ export default function CookieBanner() {
   const [choice, setChoice] = useState(readChoice)
   const [show, setShow] = useState(false)
 
-  // show the banner shortly after the page opens, if no choice was made yet
+  // show the banner shortly after the intro has finished, if no choice was made yet
   useEffect(() => {
     if (choice !== null) return
-    const timer = setTimeout(() => setShow(true), 800)
-    return () => clearTimeout(timer)
+    let timer
+    const start = () => {
+      timer = setTimeout(() => setShow(true), 800)
+    }
+    window.addEventListener('intro-done', start, { once: true })
+    return () => {
+      window.removeEventListener('intro-done', start)
+      clearTimeout(timer)
+    }
   }, [choice])
 
   // a visitor who accepted earlier: start the optional tools again

@@ -1,14 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="intro-wait">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/background-removed.png" />
+    <link rel="icon" type="image/png" href="/background-removed.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500&display=swap" rel="stylesheet">
-    <title>Maher Mezher</title>
+
+    <!-- search engines -->
+    <title>Maher Mezher | Web Developer &amp; Freelancer in Lebanon</title>
+    <meta name="description" content="Freelance web developer from Lebanon building fast, modern websites. Request a project today." />
+    <link rel="canonical" href="https://portfolio.mahermezher111.workers.dev/" />
+    <meta name="theme-color" content="#050505" />
+
+    <!-- how the link looks when shared (LinkedIn, WhatsApp, ...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maher Mezher | Web Developer &amp; Freelancer" />
+    <meta property="og:description" content="Freelance web developer building fast, modern websites." />
+    <meta property="og:url" content="https://portfolio.mahermezher111.workers.dev/" />
+    <meta property="og:image" content="https://portfolio.mahermezher111.workers.dev/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- tells Google who you are -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Maher Mezher",
+        "jobTitle": "Web Developer",
+        "url": "https://portfolio.mahermezher111.workers.dev/",
+        "sameAs": [
+          "https://www.linkedin.com/in/maher-mezher-65924a298/",
+          "https://github.com/Maher-Mezher"
+        ]
+      }
+    </script>
+
+    <!-- black from the very first moment, so the intro does not start with a white flash -->
+    <style>html.intro-wait body { background: #000; }</style>
+    <noscript><style>html.intro-wait body { background: #fff; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Maher Mezher is a freelance web developer from Lebanon. Please enable JavaScript to view this website.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
