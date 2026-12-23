@@ -43,22 +43,50 @@
 
 /* ---------- The page behind it ---------- */
 /* intro-wait: hidden until the intro leaves. intro-play: coming in. */
-.intro-wait .hero .rise > * { animation: none; translate: 0 120%; }
+/* the two big lines rise */
+.intro-wait .hero h1 .rise > * { animation: none; translate: 0 120%; }
 
-.intro-play .hero .rise > * {
-  animation: intro-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.intro-play .hero h1 .rise > * {
+  animation: intro-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-.intro-play .hero h1 .rise:nth-child(2) > * { animation-delay: 0.07s; }
-.intro-play .hero-top > .rise > * { animation-delay: 0.14s; }
-.intro-play .hero-bottom > .rise:nth-child(1) > * { animation-delay: 0.21s; }
-.intro-play .hero-bottom > .rise:nth-child(2) > * { animation-delay: 0.28s; }
+.intro-play .hero h1 .rise:nth-child(2) > * { animation-delay: 0.1s; }
 
 @keyframes intro-rise {
   from { translate: 0 120%; opacity: 0; }
 }
 
-/* keep the scrollbar's space free, so the page doesn't jump sideways when it returns */
-html.intro-wait { scrollbar-gutter: stable; }
+/* the small texts fade in after them */
+.intro-wait .hero div.rise > * { animation: none; opacity: 0; }
+
+.intro-play .hero div.rise > * { animation: intro-fade 0.8s ease backwards; }
+.intro-play .hero-top > div.rise > * { animation-delay: 0.25s; }
+.intro-play .hero-bottom > div.rise:nth-child(1) > * { animation-delay: 0.35s; }
+.intro-play .hero-bottom > div.rise:nth-child(2) > * { animation-delay: 0.45s; }
+
+@keyframes intro-fade {
+  from { opacity: 0; }
+}
+
+/* the thin line is drawn from left to right (it replaces the normal border) */
+.hero .hero-top { position: relative; border-bottom-color: transparent; }
+.hero .hero-top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+.intro-wait .hero-top::after { scale: 0 1; }
+.intro-play .hero-top::after {
+  animation: intro-draw 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes intro-draw {
+  from { scale: 0 1; }
+}
 
 /* the header drops in from behind an invisible line */
 .intro-wait .logo,
@@ -81,7 +109,9 @@ html.intro-wait { scrollbar-gutter: stable; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-play .hero .rise > *,
+  .intro-play .hero h1 .rise > *,
+  .intro-play .hero div.rise > *,
+  .intro-play .hero-top::after,
   .intro-play .logo,
   .intro-play .menu-button,
   .intro-play .nav { animation: none; }

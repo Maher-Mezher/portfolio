@@ -1,5 +1,6 @@
 import '../styles/Services.css'
 import Faq from './Faq'
+import Lines from '../components/Lines'
 const services = [
   {
     title: 'Web design',
@@ -43,18 +44,21 @@ export default function Services() {
     <section id="services" className="services">
       <p className="services-label">My services</p>
 
-      <h2 className="services-intro">
-        Design, development and ongoing care,<br />
-        so you can focus on running your business.
-      </h2>
+      <Lines
+        className="services-intro"
+        text={['Design, development and ongoing care,', 'so you can focus on running your business.']}
+      />
 
       <div className="services-grid">
         {services.map((service, index) => (
           <article key={service.title}>
-            <h3>
-              <span>{String(index + 1).padStart(2, '0')}.</span> {service.title}
+            <h3 data-reveal="rule">
+              <span data-reveal="fade">
+                <span className="service-number">{String(index + 1).padStart(2, '0')}.</span>{' '}
+                {service.title}
+              </span>
             </h3>
-            <p>{service.text}</p>
+            <p data-reveal="fade">{service.text}</p>
           </article>
         ))}
       </div>
@@ -62,17 +66,20 @@ export default function Services() {
       <div className="process">
         <p className="services-label">Sequence</p>
 
-        <h2 className="services-intro">
-          So you know exactly how a project works with me.<br />
-          Here is an overview of all the important phases.
-        </h2>
+        <Lines
+          className="services-intro"
+          text={[
+            'So you know exactly how a project works with me.',
+            'Here is an overview of all the important phases.',
+          ]}
+        />
 
         <ol className="process-list">
           {steps.map((step, index) => (
-            <li key={step.title} className="process-step">
-              <span className="process-number">{String(index + 1).padStart(2, '0')}.</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+            <li key={step.title} className="process-step" data-reveal="rule">
+              <span className="process-number" data-reveal="fade">{String(index + 1).padStart(2, '0')}.</span>
+              <h3 data-reveal="fade" style={{ '--wait': '0.1s' }}>{step.title}</h3>
+              <p data-reveal="fade" style={{ '--wait': '0.2s' }}>{step.text}</p>
             </li>
           ))}
         </ol>

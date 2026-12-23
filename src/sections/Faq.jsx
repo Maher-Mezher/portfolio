@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Lines from '../components/Lines'
 import '../styles/Faq.css'
 
 const faqs = [
@@ -28,14 +29,14 @@ export default function Faq() {
       <p className="services-label">FAQ</p>
 
       <div className="faq-body">
-        <h2 className="faq-intro">
-          Have a few questions before we start?<br />
-          Here are the most common ones, answered.
-        </h2>
+        <Lines
+          className="faq-intro"
+          text={['Have a few questions before we start?', 'Here are the most common ones, answered.']}
+        />
 
         <ul className="faq-list">
           {faqs.map((faq, index) => (
-            <li key={faq.question} className={open === index ? 'faq-item open' : 'faq-item'}>
+            <li key={faq.question} data-reveal="fade" style={{ '--wait': `${index * 0.1}s` }} className={open === index ? 'faq-item open' : 'faq-item'}>
               <button
                 type="button"
                 aria-expanded={open === index}

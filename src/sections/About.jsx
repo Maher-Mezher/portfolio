@@ -1,4 +1,5 @@
 import '../styles/About.css'
+import Lines from '../components/Lines'
 import photo from '../assets/me1.webp'
 
 export default function About() {
@@ -7,19 +8,19 @@ export default function About() {
       <div className="about-side">
         <p className="about-label">ABOUT ME</p>
         <div className="about-side">
-          <img className="about-photo" src={photo} alt="Maher" />
+          <img data-reveal="fade" className="about-photo" src={photo} alt="Maher" />
         </div>
       </div>
 
       <div className="about-content">
-        <h2 className="about-title">
-          Hi, I’m Maher.<br />
-          Web developer from Lebanon.
-        </h2>
-        <p className="about-text">
+        <Lines
+          className="about-title"
+          text={['Hi, I’m Maher.', 'Web developer from Lebanon.']}
+        />
+        <p className="about-text" data-reveal="fade">
           What started as a hobby is now my job. I guide you from the initial idea to the finished website, creating solutions that perfectly suit you and your project or business. I develop websites that are visually appealing and technically sound, whether it's a small business card or a larger web project.
         </p>
-        <a className="about-button" href="#contact" onClick={(e) => {
+        <a data-reveal="fade" className="about-button" href="#contact" onClick={(e) => {
     e.preventDefault()
     window.dispatchEvent(new Event('open-project'))
   }}>

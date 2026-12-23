@@ -1,0 +1,61 @@
+/* Text that appears while scrolling. RevealOnScroll.jsx adds data-seen. */
+
+/* ---------- Paragraphs, titles, photo, button: fade in ---------- */
+[data-reveal='fade'] { opacity: 0; }
+
+[data-reveal='fade'][data-seen] {
+  opacity: 1;
+  transition: opacity 0.9s ease var(--wait, 0s);
+}
+
+/* ---------- Headings: line by line from behind an invisible edge ---------- */
+.word {
+  display: inline-block;
+  clip-path: inset(-0.05em -0.1em -0.12em); /* a little room for letters like g and p */
+}
+
+.word > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(125%);
+}
+
+[data-seen] > .word > span {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
+  transition-delay: calc(var(--line-number, 0) * 0.12s);
+}
+
+/* ---------- Thin lines: drawn from left to right ---------- */
+[data-reveal='rule'] { position: relative; }
+
+[data-reveal='rule']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #fff4;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[data-reveal='rule'][data-seen]::after {
+  transform: none;
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* the drawn line replaces the normal border */
+.services h3[data-reveal='rule'] { border-bottom-color: transparent; }
+.services h3[data-reveal='rule']::after { bottom: -1px; }
+.process-step[data-reveal='rule'] { border-top-color: transparent; }
+.process-step[data-reveal='rule']::after { top: -1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='fade'],
+  .word > span { opacity: 1; transform: none; transition: none !important; }
+  [data-reveal='rule']::after { transform: none; transition: none !important; }
+}

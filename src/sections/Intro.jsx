@@ -51,6 +51,7 @@ export default function Intro() {
       }
       if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true })
       else window.scrollTo({ top: 0, behavior: 'instant' })
+      window.dispatchEvent(new Event('intro-covered')) // RevealOnScroll.jsx hides the text again
     }
 
     async function play(replay) {

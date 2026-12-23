@@ -9,6 +9,7 @@ import Privacy from './sections/Privacy'
 import ProjectPanel from './sections/ProjectPanel'
 import CookieBanner from './sections/CookieBanner'
 import Intro from './sections/Intro'
+import RevealOnScroll from './components/RevealOnScroll'
 import './styles/App.css'
 import './styles/Responsive.css'   // keep as the last import
 
@@ -45,6 +46,7 @@ export default function App() {
       <ProjectPanel />
       <CookieBanner />
       <Intro />
+      <RevealOnScroll path={path} />
     </>
   )
 }
