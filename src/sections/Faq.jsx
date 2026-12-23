@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: 'Do you also offer SEO and technical optimization?',
-    answer: 'Yes. Every website is technically sound and optimized for Google from the very beginning. This includes, among other things, fast loading times, a clear page structure, optimized metadata, clean HTML structures, and image optimization. I can also offer further SEO analyses and measures upon request.',
+    answer: 'Yes. Every website I build follows search engine best practices from the start: fast loading times, a clear page structure, semantic HTML, optimized images, and well-written page titles and descriptions. I can also run a more detailed SEO review or ongoing improvements on request.',
   },
 ]
 

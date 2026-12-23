@@ -10,7 +10,7 @@ import './styles/global.css'
 window.lenis = new Lenis({
   autoRaf: true,
   anchors: { lerp: 0.04 },
-  wheelMultiplier: 1,
+  wheelMultiplier: 0.8,
   lerp: 0.1,
 })
 createRoot(document.getElementById('root')).render(

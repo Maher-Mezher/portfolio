@@ -4,7 +4,7 @@ import '../styles/ProjectPanel.css'
 // To receive the messages in your inbox, create a free form at a service such as
 // Formspree and paste its address here, for example 'https://formspree.io/f/xxxxxxx'.
 // While this is empty, the form opens your email app with the message filled in.
-const FORM_ENDPOINT = ''
+const FORM_ENDPOINT = 'https://formspree.io/f/xljnolay'
 const MY_EMAIL = 'mahermezher111@gmail.com'
 
 export default function ProjectPanel() {

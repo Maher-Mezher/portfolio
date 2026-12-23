@@ -25,6 +25,14 @@ function handleHover(event) {
   else link.animate(slide(event.type === 'pointerenter' ? -1 : 1), 600)
 }
 
+// how slowly the page glides to a section (lower = slower and softer)
+const GLIDE = 0.04
+
+function glideTo(target) {
+  if (window.lenis) window.lenis.scrollTo(target, { lerp: GLIDE })
+  else target.scrollIntoView({ behavior: 'smooth' })
+}
+
 // on the privacy page: go back to the home page first, then jump to the section
 function leavePrivacy(event, hash) {
   if (window.location.pathname === '/') return false
@@ -53,7 +61,13 @@ export default function Header() {
         href="#home"
         onClick={(e) => {
           setOpen(false)
-          leavePrivacy(e, '#home')
+          if (leavePrivacy(e, '#home')) return
+          const target = document.querySelector('#home')
+          if (target) {
+            e.preventDefault()
+            e.stopPropagation() // stops the scroll library from also reacting, at a different speed
+            glideTo(target)
+          }
         }}
       >
         Maher Mezher
@@ -84,8 +98,7 @@ export default function Header() {
             if (goTo.current) {
               const target = document.querySelector(goTo.current)
               goTo.current = null
-              if (window.lenis) window.lenis.scrollTo(target, { lerp: 0.04 })
-              else target.scrollIntoView({ behavior: 'smooth' })
+              if (target) glideTo(target)
             }
           }
         }}
@@ -104,12 +117,23 @@ export default function Header() {
                   setOpen(false)
                   return
                 }
+                const hash = `#${link.toLowerCase()}`
+
                 // phone menu: close it first, then scroll
                 if (open) {
                   e.preventDefault()
-                  goTo.current = `#${link.toLowerCase()}`
+                  goTo.current = hash
+                  setOpen(false)
+                  return
                 }
-                setOpen(false)
+
+                // laptop / PC: glide to the section at our own speed
+                const target = document.querySelector(hash)
+                if (target) {
+                  e.preventDefault()
+                  e.stopPropagation() // stops the scroll library from also reacting, at a different speed
+                  glideTo(target)
+                }
               }}
             >
               {link}

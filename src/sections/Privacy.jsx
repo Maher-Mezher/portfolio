@@ -27,7 +27,7 @@ export default function Privacy() {
         </p>
         <p>
           Maher Mezher<br />
-          Naameh, Lebanon<br />
+          Lebanon<br />
         </p>
         <p>
           Email: <a href="mailto:mahermezher111@gmail.com">mahermezher111@gmail.com</a><br />
@@ -44,7 +44,7 @@ export default function Privacy() {
           and company is optional.
         </p>
         <p>
-          The form is sent through [name of your form service, for example Formspree] on its way to my
+          The form is sent through Formspree on its way to my
           inbox. This provider handles the message only to deliver it to me.
         </p>
 
