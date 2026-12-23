@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import '../styles/ProjectPanel.css'
+import './ProjectPanel.css'
 
 // To receive the messages in your inbox, create a free form at a service such as
 // Formspree and paste its address here, for example 'https://formspree.io/f/xxxxxxx'.

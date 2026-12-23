@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import '../styles/Projects.css'
+import './Projects.css'
 
 // import your screenshots here, for example:
-// import shop from '../assets/shop.png'
+// import shop from '../../assets/images/shop.png'
 
 const projects = [
   {

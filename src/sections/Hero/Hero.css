@@ -8,7 +8,7 @@
   justify-content: flex-end;
   padding: 10rem var(--side) 5rem;
   color: #fff;
-  background: #050505 url('../assets/hero-pic.webp') center / cover no-repeat;
+  background: #050505 url('../../assets/images/hero-pic.webp') center / cover no-repeat;
   --line: #fff4;
   --bg: #050505;
   --text: #fff;

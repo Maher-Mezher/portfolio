@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import '../styles/Hero.css'
-import '../styles/Rise.css'
+import './Hero.css'
+import './Rise.css'
 
 const curve = 'cubic-bezier(0.7, 0, 0.84, 0)'
 

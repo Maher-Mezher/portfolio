@@ -1,6 +1,6 @@
-import '../styles/About.css'
-import Lines from '../components/Lines'
-import photo from '../assets/me1.webp'
+import './About.css'
+import Lines from '../../animations/ScrollReveal/Lines'
+import photo from '../../assets/images/me1.webp'
 
 export default function About() {
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import '../styles/Intro.css'
+import './Intro.css'
 
 const NAME = 'Maher Mezher'
 

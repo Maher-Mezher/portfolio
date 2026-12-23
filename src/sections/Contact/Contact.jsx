@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import '../styles/Contact.css'
+import './Contact.css'
 
 // link with the slide-up hover: the text slides up and a black copy comes in from below
 function RollLink({ children, ...props }) {

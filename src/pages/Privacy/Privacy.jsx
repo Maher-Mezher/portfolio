@@ -1,4 +1,4 @@
-import '../styles/Privacy.css'
+import './Privacy.css'
 
 // Fill in every [bracketed] detail below before publishing the website.
 

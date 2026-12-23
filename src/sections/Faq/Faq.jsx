@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import Lines from '../components/Lines'
-import '../styles/Faq.css'
+import Lines from '../../animations/ScrollReveal/Lines'
+import './Faq.css'
 
 const faqs = [
   {

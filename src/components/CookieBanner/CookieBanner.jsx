@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import '../styles/CookieBanner.css'
+import './CookieBanner.css'
 
 const COOKIE = 'cookie-consent'
 

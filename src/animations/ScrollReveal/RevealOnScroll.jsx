@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import '../styles/Reveal.css'
+import './Reveal.css'
 
 // gives the words of a heading the number of the line they are on, so line 2 starts after line 1
 function numberLines(heading) {

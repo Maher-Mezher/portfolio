@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import '../../styles/Header.css'
+import './Header.css'
 
 const links = ['About', 'Projects', 'Services', 'Contact']
 

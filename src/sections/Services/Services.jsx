@@ -1,6 +1,6 @@
-import '../styles/Services.css'
-import Faq from './Faq'
-import Lines from '../components/Lines'
+import './Services.css'
+import Faq from '../Faq/Faq'
+import Lines from '../../animations/ScrollReveal/Lines'
 const services = [
   {
     title: 'Web design',
