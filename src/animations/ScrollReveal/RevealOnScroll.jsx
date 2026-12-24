@@ -19,25 +19,29 @@ function numberLines(heading) {
 //   data-reveal="fade"   fades in
 //   data-reveal="lines"  a heading, line by line (use the Lines component)
 //   data-reveal="rule"   its thin line is drawn from left to right
+//   data-reveal="grow"   fades in while growing, once more than half of it is in view
 export default function RevealOnScroll({ path }) {
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]')
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue
-          if (target.dataset.reveal === 'lines') numberLines(target)
-          target.dataset.seen = ''
-          observer.unobserve(target)
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px' }, // a little above the bottom of the screen
-    )
+    const onView = (entries, observer) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        if (target.dataset.reveal === 'lines') numberLines(target)
+        target.dataset.seen = ''
+        observer.unobserve(target)
+      }
+    }
+
+    // a little above the bottom of the screen
+    const early = new IntersectionObserver(onView, { rootMargin: '0px 0px -8% 0px' })
+    // more than half of it is on the screen
+    const late = new IntersectionObserver(onView, { threshold: 0.55 })
 
     const start = () => {
       for (const element of elements) {
         delete element.dataset.seen
+        const observer = element.dataset.reveal === 'grow' ? late : early
         observer.observe(element)
       }
     }
@@ -46,7 +50,8 @@ export default function RevealOnScroll({ path }) {
     window.addEventListener('intro-covered', start) // the intro plays again: start over
     return () => {
       window.removeEventListener('intro-covered', start)
-      observer.disconnect()
+      early.disconnect()
+      late.disconnect()
     }
   }, [path])
 

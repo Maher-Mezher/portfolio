@@ -36,14 +36,64 @@
   background: #222;
 }
 
-.project-media img {
+.project-background {
+  /* the hero section again: all of it, blurred */
+  scale: 1.04; /* just enough to hide the soft edges of the blur */
+  filter: blur(7px) contrast(0.75); /* less contrast: the sharp screenshot stands out */
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill; /* the whole hero fits in the card, nothing is cut off */
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.project-media[href]:hover img { transform: scale(1.04); }
+.project-media[href]:hover .project-background { transform: scale(1.04); }
+
+/* instead of the blurred picture: soft colours, set per project in Projects.jsx */
+.project-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(45% 55% at 0% 100%, var(--bottom-left), transparent),
+    radial-gradient(45% 55% at 100% 0%, var(--top-right), transparent),
+    radial-gradient(80% 90% at 0% 0%, var(--top-left), transparent),
+    radial-gradient(80% 90% at 100% 100%, var(--bottom-right), transparent),
+    var(--base);
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.project-media[href]:hover .project-glow { transform: scale(1.04); }
+
+/* the website, in the middle of the background */
+.project-screenshot {
+  position: absolute;
+  inset: 0;
+  width: 75%;
+  height: auto;
+  aspect-ratio: 1440 / 877; /* keeps its place while loading */
+  margin: auto;
+  box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.45);
+}
+
+/* follows the mouse, see CursorLabel.jsx */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: #111;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-label.show { opacity: 1; }
 
 .project-badge {
   position: absolute;
@@ -75,7 +125,7 @@
   border-top: 1px solid #ddd;
 }
 
-.testimonials .projects-label { margin: 0 0 3rem; }
+.testimonials .projects-label { margin: 0 0 5rem; }
 
 /* quote on the left, arrows on the right */
 .testimonial {
@@ -97,8 +147,10 @@
 .testimonial-quote {
   margin: 0 0 3rem;
   max-width: 62rem;
-  font-size: clamp(1.4rem, 2.4vw, 2.5rem);
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  font-weight: 500;
   line-height: 1.35;
+  letter-spacing: -0.03em;
 }
 
 .testimonial-author {

@@ -113,7 +113,7 @@ export default function Hero() {
       <section className="hero">
         <div className="hero-top">
           <h1>
-            <span className="rise"><span>web developer</span></span>
+            <span className="rise"><span>Web developer</span></span>
             <span className="rise"><span>Freelancer</span></span>
           </h1>
           <div className="rise">

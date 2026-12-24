@@ -45,7 +45,7 @@ export default function Services() {
       <p className="services-label">My services</p>
 
       <Lines
-        className="services-intro"
+        className="section-title services-intro"
         text={['Design, development and ongoing care,', 'so you can focus on running your business.']}
       />
 
@@ -64,10 +64,10 @@ export default function Services() {
       </div>
 
       <div className="process">
-        <p className="services-label">Sequence</p>
+        <p className="services-label">How it works</p>
 
         <Lines
-          className="services-intro"
+          className="section-title services-intro"
           text={[
             'So you know exactly how a project works with me.',
             'Here is an overview of all the important phases.',

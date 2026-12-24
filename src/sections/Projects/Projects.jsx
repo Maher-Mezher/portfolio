@@ -1,30 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
+import CursorLabel from './CursorLabel'
+import nasserScreenshot from '../../assets/images/projects/nasser-cell-screenshot.webp'
+import nasserPhoto from '../../assets/images/clients/nasser-al-khalil.webp'
 import './Projects.css'
 
-// import your screenshots here, for example:
-// import shop from '../../assets/images/shop.png'
-
+// To add a project: put a screenshot of its hero section (1440 x 877) in
+// assets/images/projects, import it above and copy the first block below.
+// Behind it comes the same screenshot, blurred. That looks best when the hero has a photo.
+// If the hero is mostly text, add glow: a list of colours (see Projects.css).
 const projects = [
   {
-    title: 'Project one',
-    text: 'Short description of the project',
-    image: null, // change to: shop
-    badge: 'Available soon', // delete this line for no badge
+    title: 'Nasser Cell',
+    text: 'Website for a phone shop in Naameh, Lebanon',
+    link: 'https://nassercell.pages.dev/',
+    screenshot: nasserScreenshot,
+    glow: { // the colours of the Nasser Cell logo and website
+      '--base': '#2a2350', // soft navy
+      '--top-left': '#aeb6f580', // lilac, half transparent
+      '--bottom-right': '#453d70', // lighter navy
+      '--top-right': '#db4f6e80', // the logo's pink
+      '--bottom-left': '#f2a52e80', // the logo's orange
+    },
   },
   {
     title: 'Project two',
     text: 'Short description of the project',
-    image: null,
-    link: '#', // your live website address
+    badge: 'Available soon', // delete this line for no badge
   },
 ]
 
 const testimonials = [
   {
-    quote: 'Write what your first client said about working with you.',
-    name: 'Client name',
-    role: 'Job title, Company',
-    photo: null, // change to an imported photo
+    quote: 'Nasser’s review goes here once he has approved it.', // replace with his own words
+    name: 'Nasser Al Khalil',
+    role: 'Owner, Nasser Cell',
+    photo: nasserPhoto,
   },
   {
     quote: 'Write what your second client said about working with you.',
@@ -46,6 +56,7 @@ export default function Projects() {
   const item = testimonials[current]
   const ref = useRef(null)
   const blackRef = useRef(null)
+  const gridRef = useRef(null)
 
   // as the bottom of the section leaves the screen, the content sinks behind
   // its bottom line, fading and shrinking slightly (same effect as the hero)
@@ -126,11 +137,29 @@ export default function Projects() {
       <section className="projects">
         <p className="projects-label">Projects</p>
 
-        <div className="projects-grid">
+        <div ref={gridRef} className="projects-grid">
           {projects.map((project) => (
             <article key={project.title}>
-              <a className="project-media" href={project.link}>
-                {project.image && <img src={project.image} alt={project.title} />}
+              <a
+                className="project-media"
+                href={project.link}
+                target={project.link && '_blank'}
+                rel="noopener"
+                data-label={project.link ? 'View project' : project.badge}
+              >
+                {project.glow && <span className="project-glow" style={project.glow} />}
+                {project.screenshot && !project.glow && (
+                  <img className="project-background" src={project.screenshot} alt="" loading="lazy" />
+                )}
+                {project.screenshot && (
+                  <img
+                    className="project-screenshot"
+                    src={project.screenshot}
+                    alt={`${project.title} website`}
+                    loading="lazy"
+                    data-reveal="grow"
+                  />
+                )}
                 {project.badge && <span className="project-badge">{project.badge}</span>}
               </a>
               <h3>{project.title}</h3>
@@ -174,6 +203,8 @@ export default function Projects() {
           </div>
         </div>
       </section>
+
+      <CursorLabel area={gridRef} />
 
       {/* black layer that fades in while scrolling */}
       <div

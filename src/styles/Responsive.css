@@ -10,7 +10,7 @@ img, svg, video { max-width: 100%; }
 
 /* ---------- Spacing and text that scale with the screen ---------- */
 /* each maximum equals the value you already have on a big screen */
-.about    { padding-block: clamp(4rem, 8vw, 8rem); }
+.about    { padding-top: clamp(4rem, 8vw, 8rem); }
 .projects { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(4rem, 8vw, 8rem); }
 .services { padding-block: clamp(3.5rem, 6vw, 6rem); }
 .contact  { padding-top: clamp(3.5rem, 6vw, 6rem); }
@@ -43,13 +43,7 @@ img, svg, video { max-width: 100%; }
 
 /* ---------- Tablets and small laptops (up to 900px) ---------- */
 @media (max-width: 900px) {
-  .about,
   .faq-body { grid-template-columns: 1fr; }
-
-  .about { gap: 4rem; }
-
-  /* label left, photo right, like on phones */
-  .about-side { flex-direction: row; align-items: flex-start; }
 
   .testimonial { flex-direction: column; gap: 2.5rem; }
   .testimonial-quote { max-width: none; }
@@ -71,9 +65,8 @@ img, svg, video { max-width: 100%; }
 
 /* ---------- Very small phones (up to 380px) ---------- */
 @media (max-width: 380px) {
-  .about-photo { width: 7.5rem; }
   .contact-face,
-  .about-button { padding-inline: 1.75rem; }
+  .about-button-face { padding-inline: 1.75rem; }
 }
 
 /* Sequence: three columns on tablets only */

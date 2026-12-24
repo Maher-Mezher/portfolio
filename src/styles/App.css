@@ -21,6 +21,12 @@ h1, h2 {
   letter-spacing: -0.03em;
 }
 
+/* the big title of every section: change the size here for all of them */
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 3.5rem); /* phones, in between, largest screens */
+  line-height: 1.15;
+}
+
 .button {
   display: inline-block;
   border-radius: 999px;

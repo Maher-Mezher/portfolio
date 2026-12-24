@@ -30,7 +30,7 @@ export default function Faq() {
 
       <div className="faq-body">
         <Lines
-          className="faq-intro"
+          className="section-title faq-intro"
           text={['Have a few questions before we start?', 'Here are the most common ones, answered.']}
         />
 

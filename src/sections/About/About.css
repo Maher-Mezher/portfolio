@@ -1,22 +1,22 @@
+/* title on the left, portrait in the middle, description on the right,
+   and the name moving across the portrait */
 .about {
+  --name-size: min(15vw, 30vh);
+  --portrait-width: min(44vw, 72vh);
+
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  padding: 8rem var(--side);
+  grid-template-columns: minmax(0, 1fr) var(--portrait-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: var(--side);
+  padding-bottom: calc(var(--name-size) * 1.25); /* keeps the texts above the moving name */
+  overflow: hidden;
+  overflow: clip; /* also stops the wide moving name from scrolling the section sideways */
   background: #fff;
   color: #111;
-  min-height: 100vh;
-  align-content: center;   /* add this */
-  
-}
-
-/* label at the top, photo at the bottom */
-.about-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 3rem;
+  isolation: isolate; /* the moving name only blends with this section */
 }
 
 .about-label {
@@ -34,25 +34,61 @@
   background: currentColor;
 }
 
-.about-photo {
-  width: 8rem;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 8px;
-  object-position: 50% 20%;
+.about-title,
+.about-details {
+  grid-row: 2;
+  align-self: center;
+  position: relative;
+  z-index: 1; /* above the portrait */
 }
 
 .about-title {
-  font-size: clamp(1.5rem, 2.5vw, 3.25rem);
-  line-height: 1.2;
+  grid-column: 1;
 }
 
+.about-details { grid-column: 3; padding-left: 1.5vw; }
+
 .about-text {
-  max-width: 40rem;
-  margin: 3rem 0;
-  font-size: 1.2rem;
+  max-width: 32rem;
+  margin: 0 0 2rem;
+  font-size: clamp(1.05rem, 1.25vw, 1.35rem);
   line-height: 1.5;
 }
+
+/* fills the whole section, behind the texts */
+.about-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--portrait-width);
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.about-name {
+  position: absolute;
+  bottom: 0.1em;
+  left: 0;
+  display: flex;
+  width: max-content;
+  font-size: var(--name-size);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: pre;
+  color: #eee;
+  mix-blend-mode: difference; /* black on white, light where it crosses the dark shirt */
+  will-change: transform; /* moved by MovingName.jsx */
+}
+
+/* space between one name and the next */
+.about-name span { padding-right: 0.6em; }
 
 .about-button {
   position: relative;
@@ -68,6 +104,7 @@
   display: block;
   padding: 1.25rem 2.5rem;
   background: #f4f4f4;
+  color: #111;
   transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
 }
@@ -91,27 +128,34 @@
   transform: translateY(0);
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+/* Tablets and phones: title, then the portrait with the moving name, then the description */
+@media (max-width: 1100px) {
   .about {
-    grid-template-columns: 1fr;
-    gap: 5rem; /* space between photo and title */
-    padding-block: 5rem;
+    --name-size: min(24vw, 13rem);
+    --portrait-width: min(100%, 36rem);
+
+    display: block;
+    min-height: 0;
+    padding-bottom: 0;
   }
 
-  /* label on the left, photo on the right */
-  .about-side {
-    flex-direction: row;
-    gap: 1rem;
+  .about-title { margin-top: 3rem; }
+  .about-details { margin-block: 2.5rem 4rem; padding-left: 0; }
+  .about-text { max-width: 40rem; font-size: 1.15rem; }
+
+  .about-stage {
+    position: relative;
+    margin-top: 2rem;
+    margin-inline: calc(var(--side) * -1); /* the name runs from edge to edge */
+    padding-inline: var(--side);
   }
 
-  .about-label {
-    margin-top: 0.25rem;
-    text-transform: uppercase;
+  .about-portrait {
+    position: static;
+    display: block;
+    margin-inline: auto;
+    transform: none;
   }
-
-  .about-title { font-size: 1.75rem; }
-  .about-text { margin: 2rem 0; font-size: 1.15rem; }
 }
 
 @media (hover: hover) {

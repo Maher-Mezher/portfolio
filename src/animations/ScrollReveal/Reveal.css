@@ -8,6 +8,20 @@
   transition: opacity 0.9s ease var(--wait, 0s);
 }
 
+/* ---------- Project screenshots: fade in while growing to full size ---------- */
+[data-reveal='grow'] {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+[data-reveal='grow'][data-seen] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* ---------- Headings: line by line from behind an invisible edge ---------- */
 .word {
   display: inline-block;
@@ -56,6 +70,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal='fade'],
+  [data-reveal='grow'],
   .word > span { opacity: 1; transform: none; transition: none !important; }
   [data-reveal='rule']::after { transform: none; transition: none !important; }
 }

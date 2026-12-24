@@ -81,7 +81,7 @@ export default function Contact() {
     >
       <section className="contact" style={{ willChange: 'transform' }}>
         <div className="contact-top">
-          <h2>
+          <h2 className="section-title">
             Let’s talk about your project and make something really great out of it!
           </h2>
 
@@ -96,7 +96,7 @@ export default function Contact() {
 
         <div className="contact-info">
           <div>
-            <p className="contact-title">contact</p>
+            <p className="contact-title">Contact</p>
             <RollLink href="tel:+96181792904">+961 81 792 904</RollLink>
             <RollLink href="mailto:mahermezher111@gmail.com">mahermezher111@gmail.com</RollLink>
           </div>

@@ -122,11 +122,6 @@ export default function ProjectPanel() {
             <textarea name="details" rows="5" placeholder="Briefly describe your project" required />
           </label>
 
-          <label className="pp-field pp-wide">
-            <span>Anything else?</span>
-            <textarea name="more" rows="5" placeholder="Do you have any further information?" />
-          </label>
-
           <div className="pp-wide pp-actions">
             <button type="submit" className="pp-submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending…' : 'Submit'}

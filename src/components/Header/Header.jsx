@@ -79,7 +79,7 @@ export default function Header() {
           setCovered(true)
         }}
       >
-        {open ? 'Close' : 'menu'}
+        {open ? 'Close' : 'Menu'}
       </button>
 
       <nav
