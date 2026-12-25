@@ -1,7 +1,5 @@
 import './Privacy.css'
 
-// Fill in every [bracketed] detail below before publishing the website.
-
 function goHome(event) {
   event.preventDefault()
   window.history.pushState({}, '', '/')
@@ -44,8 +42,9 @@ export default function Privacy() {
           and company is optional.
         </p>
         <p>
-          The form is sent through Formspree on its way to my
-          inbox. This provider handles the message only to deliver it to me.
+          The form is sent through Formspree, which delivers your message to my inbox and may keep a
+          copy in my account there. This is explained in{' '}
+          <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer">Formspree’s privacy policy</a>.
         </p>
 
         <h3>Email and phone</h3>
@@ -56,10 +55,14 @@ export default function Privacy() {
 
         <h3>Server data</h3>
         <p>
-          This website is hosted by [name of your hosting provider]. When you visit, the server
+          This website is hosted by Cloudflare. When you visit, the server
           automatically records technical information such as your IP address, browser type, device
           system, the page you requested and the time of the request. This is needed to deliver the
-          website securely and reliably. I do not use this data to identify you.
+          website securely and reliably. I do not use this data to identify you. More information is in{' '}
+          <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare’s privacy policy</a>.
+        </p>
+        <p>
+          The fonts are stored on this website itself, so no data is sent to a font provider.
         </p>
 
         <h3>Cookies and analytics</h3>
@@ -68,14 +71,23 @@ export default function Privacy() {
           contains no personal data and is necessary for the cookie banner to work.
         </p>
         <p>
-          If you click “Accept”, I use Google Analytics, a service of Google Ireland Limited, to learn
+          If you click “Accept All”, I use Google Analytics, a service of Google Ireland Limited, to learn
           how visitors use this website, for example which pages are visited. This sets cookies in your
-          browser and sends usage data to Google. If you click “Reject”, Google Analytics is not loaded
+          browser, which can stay there for up to two years, and sends usage data to Google. If you click “Reject All”, Google Analytics is not loaded
           and nothing is sent to Google.
         </p>
         <p>
-          The legal basis is your consent, and you can withdraw it at any time by deleting the cookies in
-          your browser and choosing again. More information is in Google’s privacy policy.
+          The legal basis is your consent, and you can change your choice at any time in the{' '}
+          <button
+            type="button"
+            className="privacy-cookies"
+            onClick={() => window.dispatchEvent(new Event('open-cookies'))}
+          >
+            cookie settings
+          </button>
+          . If you change it to “Reject All”, Google
+          Analytics stops and its cookies are deleted. More information is in{' '}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google’s privacy policy</a>.
         </p>
 
         <h2>4. Why I may process your data</h2>
@@ -94,9 +106,19 @@ export default function Privacy() {
 
         <h2>6. Who receives your data</h2>
         <p>
-          I do not sell your data. It is shared only with the service providers needed to run the
-          website and handle your message, namely the hosting provider and the form or email service
-          named above, and only to the extent necessary.
+          I do not sell your data. It is shared only with the service providers I use, and only to the
+          extent necessary:
+        </p>
+        <ul>
+          <li>Cloudflare, which hosts this website,</li>
+          <li>Formspree, which delivers the project request form,</li>
+          <li>Google, which provides my email inbox (Gmail),</li>
+          <li>Google Analytics, only if you click “Accept All”.</li>
+        </ul>
+        <p>
+          These providers may process data outside your country, including in the United States, where
+          data protection rules can differ from yours. Their privacy policies explain how they protect
+          data in these cases.
         </p>
 
         <h2>7. Your rights</h2>

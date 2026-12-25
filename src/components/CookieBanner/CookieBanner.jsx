@@ -16,13 +16,13 @@ function saveChoice(value) {
 
 // Put the code of any tool that uses cookies in here, for example Google Analytics.
 // It runs ONLY after the visitor has accepted.
+const GA_ID = 'G-0N9XS1T8Q0' // your Measurement ID
 let toolsLoaded = false
 
 function loadOptionalTools() {
+  window[`ga-disable-${GA_ID}`] = false
   if (toolsLoaded) return
   toolsLoaded = true
-
-  const GA_ID = 'G-0N9XS1T8Q0' // your Measurement ID
 
   const script = document.createElement('script')
   script.async = true
@@ -35,6 +35,23 @@ function loadOptionalTools() {
   }
   window.gtag('js', new Date())
   window.gtag('config', GA_ID)
+}
+
+// After "Reject": stops Google Analytics if it is running and deletes its cookies.
+function stopOptionalTools() {
+  window[`ga-disable-${GA_ID}`] = true
+
+  // a cookie is only deleted with the same domain it was saved with, so try each possible one
+  const parts = window.location.hostname.split('.')
+  const domains = ['', ...parts.map((_, i) => `; domain=.${parts.slice(i).join('.')}`)]
+
+  document.cookie.split('; ').forEach((cookie) => {
+    const name = cookie.split('=')[0]
+    if (name !== '_ga' && !name.startsWith('_ga_')) return
+    domains.forEach((domain) => {
+      document.cookie = `${name}=; max-age=0; path=/${domain}`
+    })
+  })
 }
 
 export default function CookieBanner() {
@@ -58,9 +75,10 @@ export default function CookieBanner() {
   // a visitor who accepted earlier: start the optional tools again
   useEffect(() => {
     if (choice === 'accepted') loadOptionalTools()
+    if (choice === 'rejected') stopOptionalTools()
   }, [choice])
 
-  // lets a link elsewhere reopen the banner: window.dispatchEvent(new Event('open-cookies'))
+  // "cookie settings" on the privacy page reopens the banner: window.dispatchEvent(new Event('open-cookies'))
   useEffect(() => {
     const reopen = () => setShow(true)
     window.addEventListener('open-cookies', reopen)
@@ -86,18 +104,18 @@ export default function CookieBanner() {
       aria-label="Cookie settings"
       aria-hidden={!show}
     >
+      <p className="cookie-title">Our website uses cookies to improve your experience!</p>
       <p>
-        I use one cookie to remember your choice. With your consent, I also use Google Analytics to
-        understand how this website is used. Learn more in the{' '}
-        <a href="/privacy" onClick={openPrivacy}>privacy policy</a>.
+        We use cookies to enhance your browsing experience, serve personalized content, and analyze
+        our traffic. <a href="/privacy" onClick={openPrivacy}>Privacy policy</a>
       </p>
 
       <div className="cookie-actions">
         <button type="button" className="cookie-reject" onClick={() => decide('rejected')}>
-          Reject
+          Reject All
         </button>
         <button type="button" className="cookie-accept" onClick={() => decide('accepted')}>
-          Accept
+          Accept All
         </button>
       </div>
     </div>

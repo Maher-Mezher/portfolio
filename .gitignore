@@ -10,6 +10,10 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+
+# downloaded by scripts/get-font.js (the licence does not allow sharing the file)
+public/fonts
+
 *.local
 
 # Editor directories and files
