@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import CursorLabel from './CursorLabel'
 import nasserScreenshot from '../../assets/images/projects/nasser-cell-screenshot.webp'
+import tioVastoScreenshot from '../../assets/images/projects/tio-vasto-screenshot.webp'
 import nasserPhoto from '../../assets/images/clients/nasser-al-khalil.webp'
 import './Projects.css'
 
@@ -23,9 +24,11 @@ const projects = [
     },
   },
   {
-    title: 'Project two',
-    text: 'Short description of the project',
-    badge: 'Available soon', // delete this line for no badge
+    title: 'Tio Vasto',
+    text: 'Online shop for men’s clothes in Haret Naameh, Lebanon',
+    link: 'https://tiovasto.netlify.app/',
+    screenshot: tioVastoScreenshot,
+    badge: 'Available soon', // delete this line once the shop is open
   },
 ]
 
