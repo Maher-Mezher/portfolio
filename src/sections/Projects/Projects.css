@@ -95,14 +95,32 @@
 
 .cursor-label.show { opacity: 1; }
 
+/* sits in the free space above the screenshot, lined up with its right edge */
 .project-badge {
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  padding: 1rem 1.5rem;
-  border-radius: 8px;
+  top: 8.7%;
+  right: 12.5%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
   background: #fff;
-  font-size: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transform: translateY(-50%);
+}
+
+/* small square, like the one in front of the section labels */
+.project-badge::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  background: currentColor;
+}
+
+@media (max-width: 1000px) {
+  .project-badge { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
 }
 
 .projects h3 {
@@ -236,7 +254,6 @@
   .projects { padding-block: 4rem; }
   .projects-label { margin-bottom: 2.5rem; }
   .projects-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .project-badge { top: 0.75rem; right: 0.75rem; padding: 0.6rem 1rem; font-size: 1rem; }
 
   .testimonials { margin-top: 5rem; padding-top: 5rem; }
   .testimonials .projects-label { margin-bottom: 2rem; }

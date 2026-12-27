@@ -12,7 +12,7 @@ import './Projects.css'
 const projects = [
   {
     title: 'Nasser Cell',
-    text: 'Website for a phone shop in Naameh, Lebanon',
+    text: 'Website for a phone shop in Lebanon',
     link: 'https://nassercell.pages.dev/',
     screenshot: nasserScreenshot,
     glow: { // the colours of the Nasser Cell logo and website
@@ -25,10 +25,10 @@ const projects = [
   },
   {
     title: 'Tio Vasto',
-    text: 'Online shop for men’s clothes in Haret Naameh, Lebanon',
+    text: 'Online shop for men’s clothes in Lebanon',
     link: 'https://tiovasto.netlify.app/',
     screenshot: tioVastoScreenshot,
-    badge: 'Available soon', // delete this line once the shop is open
+    badge: 'Launching soon', // delete this line once the shop is open
   },
 ]
 
