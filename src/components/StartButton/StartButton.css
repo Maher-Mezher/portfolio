@@ -1,40 +1,34 @@
-/* light button without an outline: turns black on hover */
+/* light button without an outline: on hover the light face slides up
+   and a black copy comes in from below */
 .start-button {
-  --move: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-
   position: relative;
-  display: inline-flex;
+  display: inline-block;
   flex-shrink: 0;
-  align-items: stretch;
-  height: 3.5rem;
   overflow: hidden;
-  background: #f4f4f4;
   border-radius: 8px;
-  color: #111;
   font-size: 1.125rem;
-  line-height: 1;
+  line-height: 3.5rem; /* the height of the button */
   white-space: nowrap;
-  isolation: isolate;
   -webkit-tap-highlight-color: transparent;  /* removes the gray box phones draw around a tapped link */
   touch-action: manipulation;                /* stops double-tap zoom */
 }
 
-/* black layer: slides in from the right and fills the button on hover */
-.start-button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #111;
-  clip-path: inset(0 0 0 100%);
-  transition: clip-path var(--move);
+.start-button-face {
+  display: block;
+  padding-inline: 1.75rem; /* the width of the button: space left and right of the text */
+  background: #f4f4f4;
+  color: #111;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
 }
 
-.start-button-text {
-  display: flex;
-  align-items: center;
-  padding-inline: 3.25rem;
-  transition: color var(--move);
+/* black copy, waiting below */
+.start-button-dark {
+  position: absolute;
+  inset: 0;
+  background: #111;
+  color: #fff;
+  transform: translateY(100%);
 }
 
 .start-button:focus-visible {
@@ -42,16 +36,15 @@
   outline-offset: 3px;
 }
 
-.start-button:focus-visible::before { clip-path: inset(0); }
-.start-button:focus-visible .start-button-text { color: #fff; }
+.start-button:focus-visible .start-button-face { transform: translateY(-100%); }
+.start-button:focus-visible .start-button-dark { transform: translateY(0); }
 
 /* only with a mouse, so the button does not stay black after a tap on a phone */
 @media (hover: hover) {
-  .start-button:hover::before { clip-path: inset(0); }
-  .start-button:hover .start-button-text { color: #fff; }
+  .start-button:hover .start-button-face { transform: translateY(-100%); }
+  .start-button:hover .start-button-dark { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .start-button::before,
-  .start-button-text { transition: none; }
+  .start-button-face { transition: none; }
 }

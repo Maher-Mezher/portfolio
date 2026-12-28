@@ -9,7 +9,8 @@ export default function StartButton() {
 
   return (
     <a className="start-button" href="#contact" onClick={openProjectPanel}>
-      <span className="start-button-text">Start project</span>
+      <span className="start-button-face">Start project</span>
+      <span className="start-button-face start-button-dark" aria-hidden="true">Start project</span>
     </a>
   )
 }
