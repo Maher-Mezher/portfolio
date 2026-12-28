@@ -1,4 +1,4 @@
-/* thin black frame, the text, and a black square with an arrow */
+/* light button without an outline: the text, and a black square with an arrow */
 .start-button {
   --size: 3.5rem;
   --move: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
@@ -9,7 +9,7 @@
   align-items: stretch;
   height: var(--size);
   overflow: hidden;
-  border: 1px solid #111;
+  background: #f4f4f4;
   border-radius: 8px;
   color: #111;
   font-size: 1.125rem;
