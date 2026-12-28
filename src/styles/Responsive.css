@@ -63,12 +63,6 @@ img, svg, video { max-width: 100%; }
   .services-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- Very small phones (up to 380px) ---------- */
-@media (max-width: 380px) {
-  .contact-face,
-  .about-button-face { padding-inline: 1.75rem; }
-}
-
 /* Sequence: three columns on tablets only */
 @media (min-width: 601px) and (max-width: 900px) {
   .process-step { grid-template-columns: 3.5rem 1fr 1.6fr; }

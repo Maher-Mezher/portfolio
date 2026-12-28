@@ -1,0 +1,80 @@
+/* thin black frame, the text, and a black square with an arrow */
+.start-button {
+  --size: 3.5rem;
+  --move: 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  height: var(--size);
+  overflow: hidden;
+  border: 1px solid #111;
+  border-radius: 8px;
+  color: #111;
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;  /* removes the gray box phones draw around a tapped link */
+  touch-action: manipulation;                /* stops double-tap zoom */
+}
+
+/* the black square: grows to the left and fills the button on hover */
+.start-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #111;
+  clip-path: inset(0 0 0 calc(100% - var(--size)));
+  transition: clip-path var(--move);
+}
+
+.start-button-text {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.5rem;
+  transition: color var(--move);
+}
+
+.start-button-arrow {
+  position: relative;
+  width: var(--size);
+  overflow: hidden;
+  color: #fff;
+}
+
+.start-button-arrow svg {
+  position: absolute;
+  inset: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: auto;
+  transition: transform var(--move);
+}
+
+/* second arrow, waiting on the left */
+.start-button-arrow svg:last-child { transform: translateX(calc(var(--size) * -1)); }
+
+.start-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.start-button:focus-visible::before { clip-path: inset(0); }
+.start-button:focus-visible .start-button-text { color: #fff; }
+
+/* only with a mouse, so the button does not stay black after a tap on a phone */
+@media (hover: hover) {
+  .start-button:hover::before { clip-path: inset(0); }
+  .start-button:hover .start-button-text { color: #fff; }
+  .start-button:hover .start-button-arrow svg:first-child { transform: translateX(var(--size)); }
+  .start-button:hover .start-button-arrow svg:last-child { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-button::before,
+  .start-button-text,
+  .start-button-arrow svg { transition: none; }
+}

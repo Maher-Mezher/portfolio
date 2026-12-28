@@ -24,37 +24,6 @@
   margin: 0;
 }
 
-/* button: gray face slides up, black one comes in from below */
-.contact-button {
-  position: relative;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 8px;
-  font-size: 1.35rem;
-}
-
-.contact-face {
-  display: block;
-  padding: 1.25rem 2.5rem;
-  background: #f4f4f4;
-  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-  will-change: transform;
-}
-
-.contact-dark {
-  position: absolute;
-  inset: 0;
-  background: #111;
-  color: #fff;
-  transform: translateY(100%);
-}
-
-.contact-button:hover .contact-face,
-.contact-button:focus-visible .contact-face { transform: translateY(-100%); }
-
-.contact-button:hover .contact-dark,
-.contact-button:focus-visible .contact-dark { transform: translateY(0); }
-
 /* details */
 .contact-info {
   display: grid;
@@ -139,8 +108,6 @@
     gap: 2rem;
     padding-bottom: 3rem;
   }
-
-  .contact .contact-face { padding: 1.25rem 2.5rem; }
 
   /* one column, in this order: contact, social, © + data protection */
   .contact .contact-info {

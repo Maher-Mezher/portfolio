@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './Contact.css'
+import StartButton from '../../components/StartButton/StartButton'
 
 // link with the slide-up hover: the text slides up and a black copy comes in from below
 function RollLink({ children, ...props }) {
@@ -85,13 +86,7 @@ export default function Contact() {
             Let’s talk about your project and make something really great out of it!
           </h2>
 
-          <a className="contact-button" href="mailto:you@example.com" onClick={(e) => {
-    e.preventDefault()
-    window.dispatchEvent(new Event('open-project'))
-  }}>
-            <span className="contact-face">Start project</span>
-            <span className="contact-face contact-dark" aria-hidden="true">Start project</span>
-          </a>
+          <StartButton />
         </div>
 
         <div className="contact-info">
@@ -105,6 +100,7 @@ export default function Contact() {
             <p className="contact-title">Social</p>
             <RollLink href="https://www.linkedin.com/in/maher-mezher-65924a298/" target="_blank" rel="noreferrer">LinkedIn</RollLink>
             <RollLink href="https://github.com/Maher-Mezher" target="_blank" rel="noreferrer">GitHub</RollLink>
+            <RollLink href="https://www.instagram.com/mahersite/" target="_blank" rel="noreferrer">Instagram</RollLink>
           </div>
 
           <div className="contact-legal">

@@ -90,44 +90,6 @@
 /* space between one name and the next */
 .about-name span { padding-right: 0.6em; }
 
-.about-button {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  border-radius: 8px;
-  font-size: 1.35rem;
-  -webkit-tap-highlight-color: transparent;  /* removes the gray box phones draw around a tapped link */
-  touch-action: manipulation;                /* stops double-tap zoom */
-}
-
-.about-button-face {
-  display: block;
-  padding: 1.25rem 2.5rem;
-  background: #f4f4f4;
-  color: #111;
-  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-  will-change: transform;
-}
-
-/* black copy, waiting below */
-.about-button-dark {
-  position: absolute;
-  inset: 0;
-  background: #111;
-  color: #fff;
-  transform: translateY(100%);
-}
-
-.about-button:hover .about-button-face,
-.about-button:focus-visible .about-button-face {
-  transform: translateY(-100%);
-}
-
-.about-button:hover .about-button-dark,
-.about-button:focus-visible .about-button-dark {
-  transform: translateY(0);
-}
-
 /* Tablets and phones: title, then the portrait with the moving name, then the description */
 @media (max-width: 1100px) {
   .about {
@@ -155,17 +117,5 @@
     display: block;
     margin-inline: auto;
     transform: none;
-  }
-}
-
-@media (hover: hover) {
-  .about-button:hover .about-button-face,
-  .about-button:focus-visible .about-button-face {
-    transform: translateY(-100%);
-  }
-
-  .about-button:hover .about-button-dark,
-  .about-button:focus-visible .about-button-dark {
-    transform: translateY(0);
   }
 }
