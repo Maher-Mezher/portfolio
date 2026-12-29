@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: 'Do you also offer SEO and technical optimization?',
-    answer: 'Yes. Every website I build follows search engine best practices from the start: fast loading times, a clear page structure, semantic HTML, optimized images, and well-written page titles and descriptions. I can also run a more detailed SEO review or ongoing improvements on request.',
+    answer: 'Yes. Every website I build follows search engine best practices from the start: fast loading times, a clear page structure that Google can easily read, optimized images, and well-written page titles and descriptions. I can also run a more detailed SEO review or ongoing improvements on request.',
   },
 ]
 
