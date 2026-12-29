@@ -98,9 +98,9 @@ export default function Contact() {
 
           <div>
             <p className="contact-title">Social</p>
+            <RollLink href="https://www.instagram.com/mahersite/" target="_blank" rel="noreferrer">Instagram</RollLink>
             <RollLink href="https://www.linkedin.com/in/maher-mezher-65924a298/" target="_blank" rel="noreferrer">LinkedIn</RollLink>
             <RollLink href="https://github.com/Maher-Mezher" target="_blank" rel="noreferrer">GitHub</RollLink>
-            <RollLink href="https://www.instagram.com/mahersite/" target="_blank" rel="noreferrer">Instagram</RollLink>
           </div>
 
           <div className="contact-legal">
