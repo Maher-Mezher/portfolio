@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import CursorLabel from './CursorLabel'
+import Testimonials from './Testimonials'
 import nasserScreenshot from '../../assets/images/projects/nasser-cell-screenshot.webp'
 import tioVastoScreenshot from '../../assets/images/projects/tio-vasto-screenshot.webp'
 import nasserLogo from '../../assets/images/clients/nasser-cell-logo.svg'
@@ -11,6 +12,13 @@ import './Projects.css'
 // Behind it comes the same screenshot, blurred. That looks best when the hero has a photo.
 // If the hero is mostly text, add glow: a list of colours (see Projects.css).
 const projects = [
+  {
+    title: 'Tio Vasto',
+    text: 'Online shop for men’s clothes in Lebanon',
+    link: 'https://tiovasto.netlify.app/',
+    screenshot: tioVastoScreenshot,
+    badge: 'Launching soon', // delete this line once the shop is open
+  },
   {
     title: 'Nasser Cell',
     text: 'Website for a phone shop in Lebanon',
@@ -24,19 +32,12 @@ const projects = [
       '--bottom-left': '#f2a52e80', // the logo's orange
     },
   },
-  {
-    title: 'Tio Vasto',
-    text: 'Online shop for men’s clothes in Lebanon',
-    link: 'https://tiovasto.netlify.app/',
-    screenshot: tioVastoScreenshot,
-    badge: 'Launching soon', // delete this line once the shop is open
-  },
 ]
 
 // image: the client's logo in black and white, square (assets/images/clients)
 const testimonials = [
   {
-    quote: 'Maher really was one of the most pleasant people I’ve ever worked with on a project. Totally easygoing, super reliable, and just in the flow. He created the mockup for my landing page completely on his own: fast, thoughtful, and with a really good eye for detail. I barely had to explain anything, he got what it was about right away.',
+    quote: 'Maher built the website for my phone shop. He is easy to work with and very reliable, and he has a great eye for detail. He understood what I wanted right away, so I hardly had to explain anything. I would definitely work with him again.',
     name: 'Nasser Al Khalil',
     role: 'Owner, Nasser Cell',
     image: nasserLogo,
@@ -50,9 +51,6 @@ const testimonials = [
 ]
 
 export default function Projects() {
-  const [current, setCurrent] = useState(0)
-  const total = testimonials.length
-  const item = testimonials[current]
   const ref = useRef(null)
   const blackRef = useRef(null)
   const gridRef = useRef(null)
@@ -167,40 +165,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="testimonials">
-          <p className="projects-label">Customer testimonials</p>
-
-          <div className="testimonial" aria-live="polite">
-            <blockquote key={current}>
-              <p className="testimonial-quote">“{item.quote}”</p>
-
-              <footer className="testimonial-author">
-                {item.image ? (
-                  <img src={item.image} alt="" />
-                ) : (
-                  <span className="testimonial-initial">{item.name[0]}</span>
-                )}
-                <div>
-                  <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                </div>
-              </footer>
-            </blockquote>
-
-            <div className="testimonial-nav">
-              <button type="button" aria-label="Previous"
-                onClick={() => setCurrent((current - 1 + total) % total)}>
-                <span className="arrow-face">←</span>
-                <span className="arrow-face arrow-dark" aria-hidden="true">←</span>
-              </button>
-              <button type="button" aria-label="Next"
-                onClick={() => setCurrent((current + 1) % total)}>
-                <span className="arrow-face">→</span>
-                <span className="arrow-face arrow-dark" aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <Testimonials items={testimonials} />
       </section>
 
       <CursorLabel area={gridRef} />

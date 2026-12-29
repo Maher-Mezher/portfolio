@@ -1,0 +1,192 @@
+.testimonials {
+  /* full-width line above, reaching both edges of the screen */
+  margin: 8rem calc(var(--side) * -1) 0;
+  padding: 4rem var(--side) 0;
+  border-top: 1px solid #ddd;
+}
+
+.testimonials .projects-label { margin: 0 0 5rem; }
+
+/* quote on the left, arrows on the right */
+.testimonial {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+/* all testimonials on top of each other: as high as the longest one */
+.testimonial-list {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.testimonial-item {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.testimonial-quote {
+  margin: 0 0 3rem;
+  max-width: 62rem;
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.testimonial-author img,
+.testimonial-initial {
+  width: 4rem;
+  height: 4rem;
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.testimonial-initial {
+  display: grid;
+  place-items: center;
+  background: #eee;
+  font-size: 1.5rem;
+}
+
+.testimonial-author strong,
+.testimonial-author em {
+  display: block;
+  overflow: hidden; /* the invisible edge the text comes from */
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.testimonial-author em { color: #888; }
+
+/* ---------- The change to another testimonial ---------- */
+
+/* the invisible edge around every word, with a little room for letters like g and p */
+.testimonial-word {
+  display: inline-block;
+  clip-path: inset(-0.05em -0.1em -0.12em);
+}
+
+.testimonial-word > span,
+.testimonial-author strong > span,
+.testimonial-author em > span { display: inline-block; }
+
+/* before: waiting below */
+.testimonial-item[data-state='before'] { visibility: hidden; }
+
+[data-state='before'] .testimonial-word > span,
+[data-state='before'] .testimonial-author strong > span,
+[data-state='before'] .testimonial-author em > span { transform: translateY(125%); }
+
+[data-state='before'] .testimonial-author img,
+[data-state='before'] .testimonial-initial { transform: scale(0); }
+
+/* in: line after line slides up into place, and the logo grows */
+[data-state='in'] .testimonial-word > span,
+[data-state='in'] .testimonial-author strong > span,
+[data-state='in'] .testimonial-author em > span {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-state='in'] .testimonial-word > span { transition-delay: calc(var(--line, 0) * 0.07s); }
+[data-state='in'] .testimonial-author strong > span { transition-delay: 0.32s; }
+[data-state='in'] .testimonial-author em > span { transition-delay: 0.39s; }
+
+[data-state='in'] .testimonial-author img,
+[data-state='in'] .testimonial-initial {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+/* out: line after line slides up and away, and the logo shrinks.
+   All of it takes 0.48s, however many lines there are (the same time is in Testimonials.jsx) */
+[data-state='out'] .testimonial-word > span,
+[data-state='out'] .testimonial-author strong > span,
+[data-state='out'] .testimonial-author em > span {
+  transform: translateY(-125%);
+  transition: transform 0.28s cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+[data-state='out'] .testimonial-word > span {
+  transition-delay: calc(var(--line, 0) / var(--lines, 1) * 0.16s);
+}
+
+[data-state='out'] .testimonial-author strong > span { transition-delay: 0.16s; }
+[data-state='out'] .testimonial-author em > span { transition-delay: 0.2s; }
+
+[data-state='out'] .testimonial-author img,
+[data-state='out'] .testimonial-initial {
+  transform: scale(0);
+  transition: transform 0.2s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-item * { transition: none !important; }
+}
+
+/* ---------- Arrows ---------- */
+.testimonial-nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.testimonial-nav button {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  overflow: hidden; /* hides the face that has slid out */
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.arrow-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f1f1f1;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+/* black copy, waiting below */
+.arrow-dark {
+  background: #111;
+  color: #fff;
+  transform: translateY(100%);
+}
+
+.testimonial-nav button:hover .arrow-face,
+.testimonial-nav button:focus-visible .arrow-face {
+  transform: translateY(-100%);
+}
+
+.testimonial-nav button:hover .arrow-dark,
+.testimonial-nav button:focus-visible .arrow-dark {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .testimonials { margin-top: 5rem; padding-top: 5rem; }
+  .testimonials .projects-label { margin-bottom: 2rem; }
+  .testimonial { flex-direction: column; gap: 0; }
+  .testimonial-quote { font-size: 1.35rem; margin-bottom: 2rem; }
+  .testimonial-nav { margin-top: 3rem; }
+}
