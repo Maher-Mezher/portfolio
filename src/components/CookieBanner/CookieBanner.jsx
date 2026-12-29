@@ -106,8 +106,8 @@ export default function CookieBanner() {
     >
       <p className="cookie-title">Our website uses cookies to improve your experience!</p>
       <p>
-        We use cookies to enhance your browsing experience, serve personalized content, and analyze
-        our traffic. <a href="/privacy" onClick={openPrivacy}>Privacy policy</a>
+        We use cookies to enhance your browsing experience and analyze our traffic.{' '}
+        <a href="/privacy" onClick={openPrivacy}>Privacy policy</a>
       </p>
 
       <div className="cookie-actions">
