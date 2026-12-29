@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import CursorLabel from './CursorLabel'
 import nasserScreenshot from '../../assets/images/projects/nasser-cell-screenshot.webp'
 import tioVastoScreenshot from '../../assets/images/projects/tio-vasto-screenshot.webp'
-import nasserPhoto from '../../assets/images/clients/nasser-al-khalil.webp'
+import nasserLogo from '../../assets/images/clients/nasser-cell-logo.svg'
+import tioVastoLogo from '../../assets/images/clients/tio-vasto-logo.svg'
 import './Projects.css'
 
 // To add a project: put a screenshot of its hero section (1440 x 877) in
@@ -32,24 +33,25 @@ const projects = [
   },
 ]
 
+// image: the client's logo in black and white, square (assets/images/clients)
 const testimonials = [
   {
     quote: 'Nasser’s review goes here once he has approved it.', // replace with his own words
     name: 'Nasser Al Khalil',
     role: 'Owner, Nasser Cell',
-    photo: nasserPhoto,
+    image: nasserLogo,
   },
   {
-    quote: 'Write what your second client said about working with you.',
-    name: 'Second client',
-    role: 'Job title, Company',
-    photo: null,
+    quote: 'Toufic’s review goes here once it is approved.', // replace with Toufic's own words
+    name: 'Toufic Mezher',
+    role: 'Owner, Tio Vasto',
+    image: tioVastoLogo,
   },
   {
     quote: 'Write what your third client said about working with you.',
     name: 'Third client',
     role: 'Job title, Company',
-    photo: null,
+    image: null,
   },
 ]
 
@@ -179,8 +181,8 @@ export default function Projects() {
               <p className="testimonial-quote">“{item.quote}”</p>
 
               <footer className="testimonial-author">
-                {item.photo ? (
-                  <img src={item.photo} alt="" />
+                {item.image ? (
+                  <img src={item.image} alt="" />
                 ) : (
                   <span className="testimonial-initial">{item.name[0]}</span>
                 )}
