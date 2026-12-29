@@ -42,7 +42,7 @@ const testimonials = [
     image: nasserLogo,
   },
   {
-    quote: 'Toufic’s review goes here once it is approved.', // replace with Toufic's own words
+    quote: 'Maher helped us bring our business online for the first time. I really liked the care he put into the design, and thanks to him, our website will bring more customers to our shop.',
     name: 'Toufic Mezher',
     role: 'Owner, Tio Vasto',
     image: tioVastoLogo,
