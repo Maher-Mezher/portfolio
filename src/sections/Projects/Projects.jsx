@@ -36,7 +36,7 @@ const projects = [
 // image: the client's logo in black and white, square (assets/images/clients)
 const testimonials = [
   {
-    quote: 'Nasser’s review goes here once he has approved it.', // replace with his own words
+    quote: 'Maher really was one of the most pleasant people I’ve ever worked with on a project. Totally easygoing, super reliable, and just in the flow. He created the mockup for my landing page completely on his own: fast, thoughtful, and with a really good eye for detail. I barely had to explain anything, he got what it was about right away.',
     name: 'Nasser Al Khalil',
     role: 'Owner, Nasser Cell',
     image: nasserLogo,
@@ -46,12 +46,6 @@ const testimonials = [
     name: 'Toufic Mezher',
     role: 'Owner, Tio Vasto',
     image: tioVastoLogo,
-  },
-  {
-    quote: 'Write what your third client said about working with you.',
-    name: 'Third client',
-    role: 'Job title, Company',
-    image: null,
   },
 ]
 
