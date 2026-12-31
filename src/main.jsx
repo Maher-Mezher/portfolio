@@ -3,8 +3,6 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import '@fontsource/inter-tight/400.css'
-import '@fontsource/inter-tight/500.css'
 import './styles/global.css'
 
 window.lenis = new Lenis({

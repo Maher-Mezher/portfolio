@@ -37,13 +37,16 @@
 }
 
 .project-background {
-  /* the hero section again: all of it, blurred */
-  scale: 1.04; /* just enough to hide the soft edges of the blur */
+  /* the hero section again: all of it, blurred.
+     The picture (1440 x 877) is less high than the card (10 / 7), so it is stretched to fill it */
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  scale: 1.04 1.1954; /* 1.04: just enough to hide the soft edges of the blur */
   filter: blur(7px) contrast(0.75); /* less contrast: the sharp screenshot stands out */
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: fill; /* the whole hero fits in the card, nothing is cut off */
+  height: auto;
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -131,7 +134,7 @@
 
 .projects article p {
   margin: 0;
-  color: #888;
+  color: #6b6b6b;
   font-size: 1.25rem;
 }
 

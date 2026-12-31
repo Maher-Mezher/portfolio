@@ -146,13 +146,15 @@ export default function Projects() {
               >
                 {project.glow && <span className="project-glow" style={project.glow} />}
                 {project.screenshot && !project.glow && (
-                  <img className="project-background" src={project.screenshot} alt="" loading="lazy" />
+                  <img className="project-background" src={project.screenshot} alt="" width="1440" height="877" loading="lazy" />
                 )}
                 {project.screenshot && (
                   <img
                     className="project-screenshot"
                     src={project.screenshot}
                     alt={`${project.title} website`}
+                    width="1440"
+                    height="877"
                     loading="lazy"
                     data-reveal="grow"
                   />
