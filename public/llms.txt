@@ -1,0 +1,28 @@
+# Maher Mezher
+
+> Freelance web developer from Lebanon. Designs and builds fast, modern, custom websites for businesses.
+
+Clients are freelancers, small and medium-sized businesses, personal brands and agencies. Every website is custom-built, so there are no fixed prices: a quote follows a short consultation. Smaller websites can go live in a few weeks.
+
+## Services
+
+- [Web design](https://mahermezher.site/#services): clear, responsive and user-friendly designs made for each client
+- [Development](https://mahermezher.site/#services): fast, stable websites that work on all devices
+- [SEO](https://mahermezher.site/#services): clean code, clear content and a good site structure
+- [Care & Support](https://mahermezher.site/#services): updates, technical support and small changes after launch
+
+## Projects
+
+- [Nasser Cell](https://nassercell.pages.dev/): website for a phone shop in Lebanon, in English and Arabic
+- [Tio Vasto](https://tiovasto.netlify.app/): online men's clothing store, launching soon
+
+## Contact
+
+- [Contact](https://mahermezher.site/#contact): phone, email and the project request form
+- [Instagram](https://www.instagram.com/mahersite/)
+- [LinkedIn](https://www.linkedin.com/in/maher-mezher-65924a298/)
+- [GitHub](https://github.com/Maher-Mezher)
+
+## Optional
+
+- [Data protection](https://mahermezher.site/privacy)
