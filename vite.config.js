@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 import { getFont } from './scripts/get-font.js'
-import { inlineCss } from './scripts/inline-css.js'
+import { inlineCode } from './scripts/inline-code.js'
 
 export default defineConfig({
-  devtools: false,   // add this line
-  plugins: [react(), { name: 'get-font', config: getFont }, inlineCss()],
+  devtools: false,
+  plugins: [{ name: 'get-font', config: getFont }, inlineCode()],
+
+  // The code is written for React, but runs on Preact: the same features, 60 KB smaller
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
+  resolve: {
+    alias: [
+      { find: /^react\/(jsx-(dev-)?runtime)$/, replacement: 'preact/$1' },
+      { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
+      { find: /^react(-dom)?$/, replacement: 'preact/compat' },
+    ],
+  },
 })

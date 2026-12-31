@@ -26,6 +26,7 @@ export default function Contact() {
   useEffect(() => {
     const mask = ref.current
     const section = mask.firstElementChild
+    const cover = coverRef.current
     let frame = null
 
     const update = () => {
@@ -43,7 +44,7 @@ export default function Contact() {
       const travel = phone ? 0.3 : 0.6
 
       section.style.transform = `translate3d(0, ${-(1 - progress) * vh * travel}px, 0)`
-      coverRef.current.style.opacity = 1 - progress
+      cover.style.opacity = 1 - progress
     }
 
     const onScroll = () => {

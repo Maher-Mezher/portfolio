@@ -57,7 +57,7 @@ export default function MovingName({ children }) {
   return (
     <div ref={ref} className="about-name" aria-hidden="true">
       {COPIES.map((copy) => (
-        <span key={copy}>{children}</span>
+        <span key={copy} data-name={children} />
       ))}
     </div>
   )

@@ -139,6 +139,7 @@ export default function Hero() {
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault()
+                  e.stopPropagation() // stops the scroll library from also reacting
                   window.dispatchEvent(new Event('open-project'))
                 }}
               >Start project</a>

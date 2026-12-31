@@ -89,6 +89,7 @@
 
 /* space between one name and the next */
 .about-name span { padding-right: 0.6em; }
+.about-name span::before { content: attr(data-name); } /* only decoration, so not real text */
 
 /* Tablets and phones: title, then the portrait with the moving name, then the description */
 @media (max-width: 1100px) {

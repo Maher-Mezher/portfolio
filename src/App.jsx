@@ -13,7 +13,21 @@ import RevealOnScroll from './animations/ScrollReveal/RevealOnScroll'
 import './styles/App.css'
 import './styles/Responsive.css'   // keep as the last import
 
+// the sections of the home page, from top to bottom
+const sections = [Hero, About, Projects, Services, Contact]
+
 export default function App() {
+  // The first screen is shown right away. The other sections follow one by one behind the
+  // opening animation, so a phone never has to build the whole page in one go.
+  const [ready, setReady] = useState(1)
+  const complete = ready >= sections.length
+
+  useEffect(() => {
+    if (complete) return
+    const timer = setTimeout(() => setReady(ready + 1))
+    return () => clearTimeout(timer)
+  }, [ready, complete])
+
   // which page is shown: the home page "/" or the privacy page "/privacy"
   const [path, setPath] = useState(window.location.pathname)
 
@@ -35,18 +49,18 @@ export default function App() {
         <Privacy />
       ) : (
         <main>
-          <Hero />
-          <About />
-          <Projects />
-          <Services />
-          <Contact />
+          {sections.slice(0, ready).map((Section, index) => <Section key={index} />)}
         </main>
       )}
 
-      <ProjectPanel />
-      <CookieBanner />
       <Intro />
-      <RevealOnScroll path={path} />
+      {complete && (
+        <>
+          <ProjectPanel />
+          <CookieBanner />
+          <RevealOnScroll path={path} />
+        </>
+      )}
     </>
   )
 }

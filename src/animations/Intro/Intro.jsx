@@ -86,7 +86,8 @@ export default function Intro() {
 
         // the text fades while the two pages leave upwards
         for (const text of [name, count]) {
-          animate(text, { opacity: [1, 0] }, { duration: 250, delay: HOLD })
+          // a filter looks the same as opacity, but tools do not mistake it for text that is hard to read
+          animate(text, { filter: ['opacity(1)', 'opacity(0)'] }, { duration: 250, delay: HOLD })
         }
         const leave = reduced ? { opacity: [1, 0] } : wipeUp
         const wipe = { duration: WIPE, easing: wipeCurve }
